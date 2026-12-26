@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0d12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sovereign — Grandmaster Mastery</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="storage-warning" class="banner banner-danger hidden" role="alert">
+    Browser storage is restricted. Export a JSON backup to protect your mastery progress.
+  </div>
+
+  <header class="app-header">
+    <div>
+      <h1 class="app-title">Sovereign <span class="badge-gold">100Y</span></h1>
+      <p class="header-sub">Leadership · Voice · Style · Business · Geopolitics</p>
+    </div>
+    <div class="stat-pill">
+      <span id="header-pillar-label">Day 1</span>
+      <strong id="header-done-label">0 / 48</strong>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: DAILY BRIEFING (ROLLING 48-DAY GRANDMASTER TRACK) -->
+    <section id="view-brief" class="view active" aria-label="Daily Briefing">
+      <article class="card hero-card">
+        <div class="hero-top">
+          <span id="lesson-pillar-pill" class="pill pill-gold">LEADERSHIP</span>
+          <span id="lesson-day-label" class="muted-inline">Day 1 of 48</span>
+        </div>
+        <h2 id="lesson-title" class="hero-title"></h2>
+        <div class="progress-track">
+          <div id="mastery-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="lesson-body" class="lesson-body"></p>
+
+        <div class="rep-box">
+          <span class="rep-label">Real-World Micro-Rep Today</span>
+          <p id="lesson-rep"></p>
+        </div>
+
+        <p id="lesson-source" class="source-tag"></p>
+
+        <div class="brief-actions">
+          <button id="btn-complete-lesson" class="btn btn-primary" type="button">Complete Rep &amp; Queue Next</button>
+          <button id="btn-peek-next" class="btn btn-ghost-inline" type="button">Peek Next &rarr;</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">Personal Field Note (Optional)</h3>
+        <p class="muted">Jot down how today's rep went in a real conversation, meeting, or market observation. Saved cleanly inside your rolling log.</p>
+        <textarea id="input-field-note" class="note-input" rows="2" placeholder="e.g. Held the 2-second pause in standup; noticed people leaned in instead of interrupting."></textarea>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">Recent Mastery Reps</h3>
+        <div id="recent-reps" class="rep-list"></div>
+      </article>
+    </section>
+
+    <!-- TAB 2: VOICE & PRESENCE STUDIO -->
+    <section id="view-voice" class="view" aria-label="Speaking Studio">
+      <article class="card hero-card">
+        <div class="hero-top">
+          <span id="voice-cat-pill" class="pill pill-gold">EXECUTIVE</span>
+          <span id="voice-reps-count" class="muted-inline">0 drills done</span>
+        </div>
+        <h2 class="section-title">2-Minute Vocal Presence Studio</h2>
+        <p class="muted">Practice speaking out loud privately at home for 2 minutes a day. Stand tall, drop your shoulders, and speak to a fixed point on the wall.</p>
+
+        <div class="prompt-stage">
+          <p id="voice-prompt-text" class="prompt-q"></p>
+          <p id="voice-constraint-text" class="prompt-rule"></p>
+        </div>
+
+        <div class="timer-stage">
+          <div id="voice-timer-display" class="timer-readout">02:00</div>
+          <div class="timer-btns">
+            <button id="btn-voice-toggle" class="btn btn-primary" type="button">Start 2:00 Drill</button>
+            <button id="btn-voice-new" class="btn btn-secondary" type="button">New Prompt</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">Post-Drill Self-Audit (Quiet Text Guide)</h3>
+        <div class="prose-stack">
+          <p><strong>Pace &amp; Breath:</strong> Did you speak from your diaphragm at ~120–145 wpm instead of rushing?</p>
+          <p><strong>Clean Silence:</strong> Did you replace every "um, like, actually" with calm, confident silence?</p>
+          <p><strong>Ending Pitch:</strong> Did your key conclusions land on a downward vocal tone (certainty) rather than an upward tone?</p>
+          <p><strong>Structure:</strong> Would a busy executive remember your #1 point 10 minutes later?</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: SITUATION PLAYBOOKS & STYLE MATRIX -->
+    <section id="view-playbooks" class="view" aria-label="Playbooks and Menswear Style">
+      <article class="card">
+        <h2 class="section-title">High-Stakes Situation Playbooks</h2>
+        <p class="muted">Open 5 minutes before a real negotiation, interview, dinner, or tense room.</p>
+        <div id="playbook-list" class="accordion-stack"></div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">Menswear Fit, Palette &amp; Presence Matrix</h3>
+        <div id="style-guide-list" class="prose-stack"></div>
+      </article>
+    </section>
+
+    <!-- TAB 4: GRANDMASTER VAULT & BACKUP -->
+    <section id="view-vault" class="view" aria-label="Master Vault and Storage">
+      <article class="card">
+        <h2 class="section-title">All 48 Mastery Briefings</h2>
+        <p class="muted">Filter by pillar and jump to any briefing at will — zero locked schedules.</p>
+        <div id="pillar-filters" class="chip-bar"></div>
+        <div id="lesson-directory" class="dir-list"></div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">100-Year Master Reading &amp; Strategy Vault</h3>
+        <p class="muted">Foundational books and primary works across all 6 pillars — skip clickbait and read what endures.</p>
+        <div id="library-vault-list" class="prose-stack"></div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">Unbreakable Storage &amp; JSON Backup</h3>
+        <p class="muted">Dual-mirrored local storage protects every completed rep, field note, and vocal drill count.</p>
+        <div class="backup-actions">
+          <button id="btn-export-json" class="btn btn-secondary" type="button">Export JSON</button>
+          <label class="btn btn-secondary file-btn">
+            Import JSON
+            <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-tab="brief" type="button">
+      <span class="nav-icon" aria-hidden="true">&#9812;</span>
+      <span>Briefing</span>
+    </button>
+    <button class="nav-btn" data-tab="voice" type="button">
+      <span class="nav-icon" aria-hidden="true">&#9673;</span>
+      <span>Voice Lab</span>
+    </button>
+    <button class="nav-btn" data-tab="playbooks" type="button">
+      <span class="nav-icon" aria-hidden="true">&#9816;</span>
+      <span>Playbooks</span>
+    </button>
+    <button class="nav-btn" data-tab="vault" type="button">
+      <span class="nav-icon" aria-hidden="true">&#9776;</span>
+      <span>Vault</span>
+    </button>
+  </nav>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
